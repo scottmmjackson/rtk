@@ -29,23 +29,34 @@
 
 ## Branch Naming Convention
 
-Every branch **must** follow one of these prefixes to identify the level of change:
+Every branch **must** follow this format: `semver-prefix/scope/your-clear-description`.
 
 | Prefix | Semver Impact | When to Use |
 |--------|---------------|-------------|
-| `fix(scope): ...` | Patch | Bug fixes, corrections, minor adjustments |
-| `feat(scope): ...` | Minor | New features, new filters, new command support |
-| `chore(scope): ...` | Major | Breaking changes, API changes, removed functionality |
+| `fix` | Patch | Bug fixes, corrections, minor adjustments |
+| `feat` | Minor | New features, new filters, new command support |
+| `chore` | Major | Breaking changes, API changes, removed functionality |
 
-The **scope** in parentheses indicates which part of the project is concerned (e.g. `git`, `kubectl`, `filter`, `tracking`, `config`).
-
-**Branch title must clearly describe what is affected and the goal.**
+The **scope** indicates which part of the project is concerned (e.g. `git`, `kubectl`, `filter`, `tracking`, `config`).
 
 Examples:
 ```
-fix(git): log-filter-drops-merge-commits
-feat(kubectl): add-pod-list-filter
-chore(proxy): remove-deprecated-flags
+fix/git/log-filter-drops-merge-commits
+feat/kubectl/add-pod-list-filter
+chore/proxy/remove-deprecated-flags
+```
+
+---
+
+## Commit Message Convention
+
+Commit messages **must** start with the `fix/feat/chore(scope):` prefix.
+
+Examples:
+```
+fix(git): Log filter drops merge commits
+feat(kubectl): Add pod list filter
+chore(proxy): Remove deprecated flags
 ```
 
 ---
@@ -57,7 +68,7 @@ chore(proxy): remove-deprecated-flags
 ```bash
 git checkout develop
 git pull origin develop
-git checkout -b "feat(scope): your-clear-description"
+git checkout -b "feat/scope/your-clear-description"
 ```
 
 ### 2. Make Your Changes
